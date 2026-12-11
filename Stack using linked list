@@ -1,0 +1,23 @@
+private Node head = null;
+private int count = 0;
+void push(int x) {
+    Node node = new Node(x);
+    node.next = head;
+    head = node;
+    count++;
+}
+void pop() {
+    if(head == null) return;
+    head = head.next;
+    count--;
+}
+int peek() {
+    if(head == null) return -1;
+    return head.data;
+}
+boolean isEmpty() {
+    return head == null;
+}
+int size() {
+    return count;
+}
