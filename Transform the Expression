@@ -1,0 +1,43 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    static int prec(char c) {
+        switch(c) {
+            case '+' : case '-' : return 1;
+            case '*' : case '/' : return 2;
+            case '^' : return 3;
+        }
+        return 0;
+    }
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		// your code goes here
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		int t = Integer.parseInt(br.readLine().trim());
+		StringBuilder out = new StringBuilder();
+		while(t --> 0) {
+		    String s = br.readLine().trim();
+		    Deque<Character> ops = new ArrayDeque<>();
+		    StringBuilder rpn = new StringBuilder();
+		    for(char c : s.toCharArray()) {
+		        if(Character.isLetter(c)) rpn.append(c);
+		        else if(c == '(') ops.push(c);
+		        else if(c == ')') {
+		            while(ops.peek() != '(' ) rpn.append(ops.pop());
+		            ops.pop();
+		        } else {
+		        while (!ops.isEmpty() && ops.peek() != '(' && prec(ops.peek()) >= prec(c))
+		        rpn.append(ops.pop());
+		        ops.push(c);
+		    }
+		}
+		while(!ops.isEmpty()) rpn.append(ops.pop());
+		System.out.println(rpn);
+		}
+		
+
+	}
+}
