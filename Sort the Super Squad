@@ -1,0 +1,51 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+class Superhero {
+    String name;
+    int powerLevel;
+    String city;
+
+    public Superhero(String name, int powerLevel, String city) {
+        this.name = name;
+        this.powerLevel = powerLevel;
+        this.city = city;
+    }
+}
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		Scanner sc = new Scanner(System.in);
+        
+        if (!sc.hasNextInt()) return;
+        int n = sc.nextInt();
+
+        List<Superhero> squad = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            String name = sc.next();
+            int powerLevel = sc.nextInt();
+            String city = sc.next();
+            squad.add(new Superhero(name, powerLevel, city));
+        }
+
+        // Simple sorting rule using Collections.sort
+        Collections.sort(squad, (a, b) -> {
+            if (a.powerLevel != b.powerLevel) {
+                return b.powerLevel - a.powerLevel; // Power: High to Low
+            }
+            return a.name.compareTo(b.name);        // Name: A to Z
+        });
+
+        // Print result
+        for (Superhero hero : squad) {
+            System.out.println(hero.name + " (" + hero.powerLevel + ") - " + hero.city);
+        }
+
+        sc.close();
+		
+
+	}
+}
