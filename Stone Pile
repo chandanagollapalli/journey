@@ -1,0 +1,43 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef {
+    public static void main(String[] args) throws java.lang.Exception {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int n = sc.nextInt();
+            Deque<Integer> pile = new ArrayDeque<>();
+
+            for (int i = 0; i < n; i++) {
+                pile.addLast(sc.nextInt()); // front = top (index 0), back = bottom
+            }
+
+            int turn = 1;      // 1 = Aman, 0 = Akshat
+            int lastPlayer = 1;
+
+            while (pile.size() > 1) {
+                int move1Count = (turn == 1) ? 1 : 2;
+
+                // Perform Move 1: top -> bottom
+                for (int m = 0; m < move1Count && pile.size() > 1; m++) {
+                    pile.addLast(pile.pollFirst());
+                    lastPlayer = turn;
+                }
+
+                // Perform Move 2: top -> throw away
+                if (pile.size() > 1) {
+                    pile.pollFirst();
+                    lastPlayer = turn;
+                }
+
+                turn = 1 - turn;
+            }
+
+            System.out.println(lastPlayer + " " + pile.peekFirst());
+        }
+    }
+}
