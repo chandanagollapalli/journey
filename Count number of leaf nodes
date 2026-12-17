@@ -1,0 +1,41 @@
+import java.util.*;
+
+class Main {
+    static int dfs(int curr, int parent, List<List<Integer>> adj) {
+        int children = 0;
+        int leafCount = 0;
+
+        for (int next : adj.get(curr)) {
+            if (next != parent) {
+                children++;
+                leafCount += dfs(next, curr, adj);
+            }
+        }
+
+        // If a node has no unvisited children, it is a leaf node
+        if (children == 0) {
+            return 1;
+        }
+        return leafCount;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+
+        int n = sc.nextInt();
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < n - 1; i++) {
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            adj.get(a).add(b);
+            adj.get(b).add(a);
+        }
+
+        System.out.println(dfs(0, -1, adj));
+    }
+}
