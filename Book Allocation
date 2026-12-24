@@ -1,0 +1,30 @@
+  static long allocateBooks(long[] books, int N, int M) {
+      // completet the function...
+      if(M > N) return -1;
+      long low =0 , high = 0;
+      for(long x: books) {
+          low = Math.max(low,x);
+          high += x;
+      }
+      long ans = high;
+      while(low <= high) {
+          long mid = low + (high - low) / 2;
+          int students = 1;
+          long pages = 0;
+          for(long x: books) {
+              if(pages + x > mid) {
+                  students++;
+                  pages = x;
+              } else {
+                  pages += x;
+              }
+          }
+          if(students <= M) {
+              ans = mid;
+              high = mid - 1;
+          } else {
+              low = mid + 1;
+          }
+      } 
+      return ans;
+  }
